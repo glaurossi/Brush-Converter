@@ -11,9 +11,7 @@ from PIL import Image
 import numpy as np
 import json
 import tarfile
-
-
-
+from safe_extract import safe_join
 
 class BrushsetParser:
     """
@@ -41,6 +39,11 @@ class BrushsetParser:
 
             for member in namelist:
                 if member.find('Reset') != -1:
+                    continue
+                try:
+                    safe_join(base_directory, member)
+                except ValueError:
+                    print(f"[Skip] Unsafe zip entry: {member}")
                     continue
                 dirname = os.path.dirname(member)
                 full_path_dir = os.path.join(base_directory, dirname)

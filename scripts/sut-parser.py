@@ -7,20 +7,22 @@ import json
 import zipfile
 import tarfile
 import shutil
+from safe_extract import safe_extract_zip, safe_extract_tar
+
 def try_extract_zip(file_path, extract_dir):
     # 尝试解压ZIP文件
     try:
         with zipfile.ZipFile(file_path, 'r') as zip_ref:
-            zip_ref.extractall(extract_dir)
+            safe_extract_zip(zip_ref, extract_dir)
         print(f"Extracted {file_path} to {extract_dir}")
     except zipfile.BadZipFile:
         print(f"No ZIP file found or {file_path} is corrupted.Exist:{os.path.exists(file_path)},isZIP{ zipfile.is_zipfile(file_path)}")
-        
+
 def try_extract_tar(file_path, extract_dir):
     # 尝试解压tar文件
     try:
         with tarfile.open(file_path, 'r:*') as tar_ref:
-            tar_ref.extractall(extract_dir)
+            safe_extract_tar(tar_ref, extract_dir)
         print(f"Extracted {file_path} to {extract_dir}")
     except tarfile.TarError:
         print(f"No tar file found or {file_path} is corrupted.")
